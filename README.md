@@ -22,6 +22,7 @@ I'm learning as I go, so you may come across mistakes or things that could be do
 | # | Project | Summary |
 |:-:|---------|---------|
 | 1 | [4-to-1 Multiplexer](./01-mux4) | A 4-to-1 multiplexer with a configurable data width, plus its testbench |
+| 2 | [D Flip-Flop](./02-flip-flop) | A D flip-flop with a synchronous reset, plus its testbench |
 
 ## Telegram Channel
 
