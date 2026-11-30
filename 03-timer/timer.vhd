@@ -19,43 +19,48 @@ architecture rtl of timer is
   signal m_counter : integer range 0 to 59    := 0;
   signal h_counter : integer range 0 to 23    := 0;
   signal tick      : integer range 0 to f - 1 := 0;
+
+  procedure incrementwrap (signal counter : inout integer;
+  constant wrapValue                      : in integer;
+  variable wrapped                        : out boolean;
+  constant enable                         : in boolean
+  ) is
+begin
+  if enable then
+    if counter = wrapValue - 1 then
+      wrapped := true;
+      counter <= 0;
+    else
+      wrapped := false;
+      counter <= counter + 1;
+    end if;
+  else
+    wrapped := false;
+  end if;
+end procedure;
+
 begin
 
-  process (clk)
-  begin
-    if rising_edge(clk) then
-      if r = '1' then
-        tick      <= 0;
-        s_counter <= 0;
-        m_counter <= 0;
-        h_counter <= 0;
-      else
-        if tick = f - 1 then
-          tick <= 0;
-          if s_counter = 59 then
-            s_counter <= 0;
-            if m_counter = 59 then
-              m_counter <= 0;
-              if h_counter = 23 then
-                h_counter <= 0;
-              else
-                h_counter <= h_counter + 1;
-              end if;
-            else
-              m_counter <= m_counter + 1;
-            end if;
-          else
-            s_counter <= s_counter + 1;
-          end if;
-        else
-          tick <= tick + 1;
-        end if;
-      end if;
+process (clk)
+  variable wrap : boolean;
+begin
+  if rising_edge(clk) then
+    if r = '1' then
+      tick      <= 0;
+      s_counter <= 0;
+      m_counter <= 0;
+      h_counter <= 0;
+    else
+      incrementwrap(tick, f, wrap, true);
+      incrementwrap(s_counter, 60, wrap, wrap);
+      incrementwrap(m_counter, 60, wrap, wrap);
+      incrementwrap(h_counter, 24, wrap, wrap);
     end if;
-  end process;
+  end if;
+end process;
 
-  s <= s_counter;
-  m <= m_counter;
-  h <= h_counter;
+s <= s_counter;
+m <= m_counter;
+h <= h_counter;
 
 end rtl;
