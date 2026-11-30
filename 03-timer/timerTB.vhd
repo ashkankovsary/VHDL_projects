@@ -9,9 +9,9 @@ architecture sim of timerTB is
   constant period : time      := 2 ns;
   signal clk      : std_logic := '0';
   signal reset    : std_logic := '0';
-  signal second   : integer;
-  signal minute   : integer;
-  signal hour     : integer;
+  signal second   : integer range 0 to 59;
+  signal minute   : integer range 0 to 59;
+  signal hour     : integer range 0 to 23;
 begin
   Timer : entity work.timer(rtl)
     generic map(
